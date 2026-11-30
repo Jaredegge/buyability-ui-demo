@@ -156,10 +156,6 @@ details.fyi summary{padding:16px 18px;cursor:pointer;font-weight:600;font-size:1
         <div class="sub" id="sub"></div>
       </div>
       <div class="ctl">
-        <div class="seg" role="group" aria-label="View">
-          <button id="vClient" aria-pressed="true">Client view</button>
-          <button id="vInternal" aria-pressed="false">Internal view</button>
-        </div>
         <button class="btn" id="exp">Export to Excel</button>
       </div>
     </div>
@@ -316,8 +312,8 @@ function renderFyi(){
 }
 
 function render(){
-  $('vClient').setAttribute('aria-pressed', !internal());
-  $('vInternal').setAttribute('aria-pressed', internal());
+  $('vClient')?.setAttribute('aria-pressed', !internal());
+  $('vInternal')?.setAttribute('aria-pressed', internal());
   renderStats(); renderCards(); renderDrawer(); renderFyi(); renderSugg();
 }
 
@@ -343,8 +339,8 @@ $('drawer').addEventListener('click', e => {
 });
 $('fNew').onclick = () => { st.filter='new'; render(); };
 $('fAll').onclick = () => { st.filter='all'; render(); };
-$('vClient').onclick = () => { st.view='client'; render(); };
-$('vInternal').onclick = () => { st.view='internal'; render(); };
+if ($('vClient')) $('vClient').onclick = () => { st.view='client'; render(); };
+if ($('vInternal')) $('vInternal').onclick = () => { st.view='internal'; render(); };
 
 let tsv = '';
 $('exp').onclick = () => {
@@ -441,7 +437,7 @@ function openChat(){
 function closeChat(refocus){ $('chat').hidden = true; $('chatOpen').hidden = false; $('chatOpen').setAttribute('aria-expanded','false'); if (refocus !== false) $('chatOpen').focus(); }
 $('chatOpen').onclick = openChat; $('chatClose').onclick = () => closeChat();
 document.addEventListener('keydown', e => { if (e.key==='Escape' && !$('chat').hidden && !$('modal').classList.contains('on')) closeChat(); });
-if (CLIENT_ONLY) document.querySelector('.seg').style.display = 'none';
+
 
 render();
 }
